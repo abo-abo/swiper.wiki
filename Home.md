@@ -1,1 +1,3 @@
-Welcome to the swiper wiki!
+# Swiper / Ivy Wiki
+
+Please see the sidebar to the right for navigation.
