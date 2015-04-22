@@ -9,6 +9,12 @@ Use <kbd>C-j</kbd> (`ivy-alt-done`) to do the same as <kbd>C-m</kbd>, except the
 3. When the prefix argument has been given, i.e <kbd>C-u C-j</kbd>, exit the completion with the current input
 completely ignoring the candidates. This is useful for creating new files and directories.
 
-Use <kbd>/</kbd> to either switch to the root directory, or the currently typed directory, if the match is perfect.
+Use <kbd>/</kbd> to either switch to the root directory, or the currently typed directory, if the
+match is perfect.
 
 Use <kbd>~</kbd> to switch to the home directory.
+
+Use <kbd>M-q</kbd> (`ivy-toggle-regexp-quote`) to toggle between your input being a regexp and not.
+This is especially useful for file names, that tend to include `.`, which matches any character in
+regexp mode. The matching always starts out in regexp mode, so you don't have to worry about
+toggling it back.
