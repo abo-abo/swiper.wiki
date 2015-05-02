@@ -1,0 +1,8 @@
+* match-required
+
+1. Call =describe-variable=.
+2. Enter "waldo" and press ~RET~.
+3. The prompt will be appended with "(match required)".
+4. Press any key and the prompt warning will disappear.
+
+[[file:images/ivy-match-required.png][example]]
