@@ -1,4 +1,6 @@
 * Ivy User Guide
+This guide is written in Org mode. You might prefer to view [[https://raw.githubusercontent.com/wiki/abo-abo/swiper/Home.org][the raw file]] in Emacs.
+
 ** Prerequisites
 Ivy should run fine on a typical Emacs bundled in your OS's package
 manager, the oldest of which is Emacs 24.3.1.  However, the faces
