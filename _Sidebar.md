@@ -3,6 +3,7 @@
 * [[File-Completion]]
 * [[generic-completion]]
 * [[package-specific-completion]]
+* [[Multi-Actions]]
 
 # Customizations
 

@@ -1,0 +1,103 @@
+* What are actions?
+An action is a function of a single argument that gets called after
+you select a candidate during completion. The selected candidate is
+passed to this function as a string argument.
+
+** Some technicalities
+Currently, the action is executed in the minibuffer window
+context. This means e.g. that if you call =insert= the text will be
+inserted into the minibuffer.
+
+If you want to execute the action in the initial window from which the
+completion started, use the =with-ivy-window= wrapper macro.
+
+#+begin_src elisp
+(defun ivy-insert-action (x)
+  (with-ivy-window
+    (insert x)))
+#+end_src
+
+* How can different actions be called?
+- ~C-m~ (=ivy-done=) calls the current/default action
+- ~M-o~ (=ivy-dispatching-done=) selects among all actions, calls it and exits
+- ~C-M-o~ (=ivy-dispatching-call=) selects among all actions, calls it and doesn't exit
+
+* How can the action list be modified?
+Currently, you can append any amount of your own actions to the
+default list of actions. This can be done either for a specific
+command, or for all commands at once.
+
+Usually, the command has only one default action. The convention is to
+use single letters when selecting a command, and the letter ~o~ is
+designated for the default command. This way, ~M-o o~ should be always
+equivalent to ~C-m~.
+
+* Example: add two actions to each command
+The first action inserts the current candidate into the Ivy window -
+the window from which =ivy-read= was called.
+
+The second action copies the current candidate to the kill ring.
+
+#+begin_src elisp
+(defun ivy-yank-action (x)
+  (kill-new x))
+
+(defun ivy-copy-to-buffer-action (x)
+  (with-ivy-window
+    (insert x)))
+
+(ivy-set-actions
+ t
+ '(("i" ivy-copy-to-buffer-action "insert")
+   ("y" ivy-yank-action "yank")))
+#+end_src
+
+** How to undo adding the two actions
+=ivy-set-actions= simply modifies the internal dict with new data, so
+you can set the extra actions list to =nil= by assigning =nil= value
+to the =t= key:
+
+#+begin_src elisp
+(ivy-set-actions t nil)
+#+end_src
+** How to add actions to a specific command
+Use the command name as the key:
+#+begin_src elisp
+(ivy-set-actions
+ 'swiper
+ '(("i" ivy-copy-to-buffer-action "insert")
+   ("y" ivy-yank-action "yank")))
+#+end_src
+* Example: define a new command with several actions
+#+begin_src elisp
+(defun my-action-1 (x)
+  (message "action-1: %s" x))
+
+(defun my-action-2 (x)
+  (message "action-2: %s" x))
+
+(defun my-action-3 (x)
+  (message "action-3: %s" x))
+
+(defun my-command-with-3-actions ()
+  (interactive)
+  (ivy-read "test: " '("foo" "bar" "baz")
+            :action '(1
+                      ("o" my-action-1 "action 1")
+                      ("j" my-action-2 "action 2")
+                      ("k" my-action-3 "action 3"))))
+#+end_src
+
+Here, the number determines the index of the default action.
+For each action, the strings are used to describe it during the selection.
+
+** Testing out the above function with =ivy-occur=
+To examine each action with each candidate in a key-efficient way, try:
+
+- Call =my-command-with-3-actions=.
+- Press ~C-c C-o~ to close the completion and move to an ivy-occur buffer.
+- Press ~kkk~ to move to the first candidate, since you're likely at the end of the buffer.
+- Press ~oo~ to call the first action.
+- Press ~oj~ and ~ok~ to call the second and the third actions.
+- Press ~j~ to move to the next candidate
+- ...
