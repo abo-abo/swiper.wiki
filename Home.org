@@ -36,7 +36,7 @@ git clone https://github.com/abo-abo/swiper ~/git
 #+end_src
 
 This configuration is enough if you only want to try Ivy with minimum
-hassle.  If you indent to use it, the extended config is a must.
+hassle.  If you intent to use it, the extended config is a must.
 
 *** Extended config
 **** Recommended key bindings
