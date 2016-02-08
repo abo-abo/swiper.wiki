@@ -1,0 +1,20 @@
+* How to do what ~C-w~ does in Isearch?
+In Isearch, pressing ~C-w~ will insert the word-at-point into the minibuffer.
+
+The same can be done in Ivy with ~M-j~ (=ivy-yank-word=) for any command, not just =swiper=.
+
+On a related note, you can paste symbol-at-point into the search with
+~M-n~, which a common case for using ~C-w~ in Isearch.
+
+* How to select the current input instead of the current candidate?
+Use ~C-M-j~ (=ivy-immediate-done=). Helpful if you want to create a
+new file, but a file already exists that matches the desired name.
+
+* How to get more help?
+
+- You can press ~C-h m~ while in the minibuffer to get a short version
+  of help on Ivy bindings.
+- You can read the [[https://raw.githubusercontent.com/abo-abo/swiper/master/doc/ivy.org][(ivy)]] Info node.
+- You can browse [[https://github.com/abo-abo/swiper/wiki][the wiki]]. It's also possible to clone the wiki via
+  https://github.com/abo-abo/swiper.wiki.git and grep it.
+- You can browse [[https://github.com/abo-abo/swiper][the code]].

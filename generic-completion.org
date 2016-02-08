@@ -41,16 +41,3 @@ See [[file:images/ivy-confirm.png][screenshot]].
 
 You can customize =ivy-confirm-face=.
 
-* Isearch-like stuff
-If you're familiar with ~C-w~ extending the input in =isearch=, you
-can achieve the same with ~M-j~ with ivy (in general, not just for
-=swiper=).
-
-Additionally, you can paste symbol-at-point into the search with
-~M-n~.  ~M-n~ typically cycles to the next history element, but at the
-start of the search there's no such element, so it makes sense for
-~M-n~ to do something useful in this case.
-
-You can even combine both, i.e. ~C-s M-n M-j M-j~ to get
-thing-at-point + next two words, assuming that you've bound ~C-s~ to
-=swiper=.

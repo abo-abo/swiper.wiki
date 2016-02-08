@@ -1,9 +1,10 @@
 # Ivy Mode
 
 * [[File-Completion]]
+* [[Multi-Actions]]
 * [[generic-completion]]
 * [[package-specific-completion]]
-* [[Multi-Actions]]
+* [[FAQ]]
 
 # Customizations
 
