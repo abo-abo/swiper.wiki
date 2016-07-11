@@ -1,6 +1,6 @@
 # A simple version #
 
-This version can't sort directorys comfortable, the reason is that when a file change, its directory's mtime will not change.
+This version can't sort directories, because when a file changes, its directory's mtime will not change.
 
 ```lisp
 (defun eh-ivy-sort-file-by-mtime (x y)
