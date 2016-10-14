@@ -1,0 +1,32 @@
+* Intro
+By default, Ivy displays the candidate list in the minibuffer.
+However, it's very easy to make it display where you want: in a
+different window, or a frame, or an overlay etc.
+
+Example:
+#+begin_src elisp
+(setq ivy-display-function 'ivy-display-function-lv)
+#+end_src
+
+* Display candidates with =lv=
+#+begin_src elisp
+(require 'lv)
+
+(defun ivy-display-function-lv (text)
+  (let ((lv-force-update t))
+    (lv-message
+     (if (string-match "\\`\n" text)
+         (substring text 1)
+       text))))
+#+end_src
+* Display candidates with =popup=
+#+begin_src elisp
+(require 'popup)
+
+(defun ivy-display-function-popup (text)
+  (with-ivy-window
+    (popup-tip
+     (setq ivy-insert-debug
+           (substring text 1))
+     :nostrip t)))
+#+end_src

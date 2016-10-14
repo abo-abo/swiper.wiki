@@ -8,3 +8,4 @@
 * [[ido style folder navigation]]
 * [[Don't-open-directory-mode]]
 * [[call-nth-action]]
+* [[ivy-display-function]]
