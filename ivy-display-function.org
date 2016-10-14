@@ -8,6 +8,17 @@ Example:
 (setq ivy-display-function 'ivy-display-function-lv)
 #+end_src
 
+The display with =lv-message= and =popup-tip= is more of a
+proof-of-concept; they are provided for reference. The display with
+=ivy-overlay= is higher quality and already enabled by default.
+
+* Display with =ivy-overlay=
+Here's a demo of calling ~C-M-i~ (=complete-symbol=) with =ivy-mode= active.
+The input and candidates are displayed at point in an overlay.
+
+Demo:
+[[images/ivy-completion-at-point.gif]]
+
 * Display candidates with =lv=
 #+begin_src elisp
 (require 'lv)
