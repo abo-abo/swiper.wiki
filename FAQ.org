@@ -10,7 +10,7 @@ On a related note, you can paste symbol-at-point into the search with
 Use ~C-M-j~ (=ivy-immediate-done=). Helpful if you want to create a
 new file, but a file already exists that matches the desired name.
 
-* Sorting commands by frequency (Emacs Command History)
+* Sorting commands by frequency
 Install smex and your most frequent commands appear at the top which is a great convenience.
 
 * How to get more help?
