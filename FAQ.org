@@ -4,7 +4,7 @@ In Isearch, pressing ~C-w~ will insert the word-at-point into the minibuffer.
 The same can be done in Ivy with ~M-j~ (=ivy-yank-word=) for any command, not just =swiper=.
 
 On a related note, you can paste symbol-at-point into the search with
-~M-n~, which a common case for using ~C-w~ in Isearch.
+~M-n~, which is a common case for using ~C-w~ in Isearch.
 
 * How to select the current input instead of the current candidate?
 Use ~C-M-j~ (=ivy-immediate-done=). Helpful if you want to create a
