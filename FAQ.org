@@ -10,6 +10,12 @@ On a related note, you can paste symbol-at-point into the search with
 Use ~C-M-j~ (=ivy-immediate-done=). Helpful if you want to create a
 new file, but a file already exists that matches the desired name.
 
+* For people used to IDO/smex
+** How to prevent TAB from selecting the only candidate
+=(define-key ivy-minibuffer-map (kbd "TAB") 'ivy-partial)=
+** How to prevent DEL, backspace from closing the minibuffer
+=(setq ivy-on-del-error-function nil)=
+
 * Sorting commands by frequency
 Install smex and your most frequent commands appear at the top which is a great convenience.
 
