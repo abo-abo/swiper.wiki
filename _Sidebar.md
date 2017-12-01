@@ -10,3 +10,4 @@
 * [[call-nth-action]]
 * [[ivy-display-function]]
 * [ivy-support-chinese-pinyin](https://github.com/pengpengxp/swiper/wiki/ivy-support-chinese-pinyin)
+* [[Hiding dired buffers]]
