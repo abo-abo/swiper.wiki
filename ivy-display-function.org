@@ -54,7 +54,8 @@ See [[https://github.com/tumashu/ivy-posframe][ivy-posframe]].
         (str (with-current-buffer (get-buffer-create " *Minibuf-1*")
                (let ((point (point))
                      (string (concat (buffer-string) "  " text)))
-                 (add-text-properties (- point 1) point '(face cursor) string)
+                 (ivy-add-face-text-property
+                  (- point 1) point 'ivy-cursor string t)
                  string))))
     (with-current-buffer buffer
       (let ((inhibit-read-only t))
