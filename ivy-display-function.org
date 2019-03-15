@@ -5,7 +5,9 @@ different window, or a frame, or an overlay etc.
 
 Example:
 #+begin_src elisp
-(setq ivy-display-function 'ivy-display-function-lv)
+(setq ivy-display-functions-alist
+      '((counsel-M-x . ivy-display-function-lv)
+        (ivy-completion-in-region . ivy-display-function-overlay)))
 #+end_src
 
 The display with =lv-message= and =popup-tip= is more of a
@@ -18,6 +20,8 @@ The input and candidates are displayed at point in an overlay.
 
 Demo:
 [[images/ivy-completion-at-point.gif]]
+* Display with =ivy-posframe=
+See [[https://github.com/tumashu/ivy-posframe][ivy-posframe]].
 
 * Display candidates with =lv=
 #+begin_src elisp
