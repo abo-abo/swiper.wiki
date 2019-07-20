@@ -30,9 +30,11 @@ See [[https://github.com/tumashu/ivy-posframe][ivy-posframe]].
 (defun ivy-display-function-lv (text)
   (let ((lv-force-update t))
     (lv-message
-     (if (string-match "\\`\n" text)
-         (substring text 1)
-       text))))
+     (replace-regexp-in-string
+      "%" "%%"
+      (if (string-match "\\`\n" text)
+          (substring text 1)
+        text)))))
 #+end_src
 
 * Display candidates with =popup=
