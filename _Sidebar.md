@@ -1,6 +1,7 @@
 # Ivy Mode
 
 * [[FAQ]]
+* [[Troubleshooting]]
 
 # Customizations
 

@@ -1,0 +1,9 @@
+* Grep (like el:counsel-rg) commands don't work with Zsh
+The reason may be your zsh login scripts take too much time.
+You can test this with:
+
+#+begin_src el
+(shell-command-to-string "rg test")
+#+end_src
+
+See also [[https://github.com/abo-abo/swiper/issues/2190][#2190]].
