@@ -68,3 +68,31 @@ Here's a nice way to get that working using ripgrep or ag.
 
 (provide '+counsel-todo)
 ```
+
+## highlighting TODO keywords
+the previous solution just displays matched lines in the default face, this
+makes it hard to see where the TODOs appear so here's a display-transformer
+that highlights TODO keywords as well.
+
+```elisp
+(defun counsel-todo--get-face (keyword)
+  (hl-todo--combine-face
+   (cdr
+    (cl-assoc keyword hl-todo-keyword-faces :test #'string-match-p))))
+
+(defun counsel-todo-transformer (str)
+  (save-match-data
+    (let ((regex (hl-todo--regexp))
+          (search-start 0) start end)
+      (while (string-match regex str search-start)
+        (setq start (match-beginning 1)
+              end (match-end 1)
+              search-start end)
+        (add-face-text-property start end
+                                (counsel-todo--get-face (substring str start end))
+                                nil str))))
+  (counsel-git-grep-transformer str))
+
+(ivy-configure 'counsel-todo
+  :display-transformer-fn #'counsel-todo-transformer)
+```
