@@ -1,5 +1,5 @@
 * Ivy manual
-Please refer to [[http://oremacs.com/swiper/][the manual]] for a comprehensive and up-to-date
+Please refer to [[https://oremacs.com/swiper/][the manual]] for a comprehensive and up-to-date
 introduction.
 
 * What this Wiki is for
