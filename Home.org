@@ -1,12 +1,12 @@
 * Ivy manual
-Please refer to [[https://oremacs.com/swiper/][the manual]] for a comprehensive and up-to-date
-introduction.
+Please refer to [[https://elpa.gnu.org/packages/doc/ivy.html][the manual]]
+for a comprehensive and up-to-date introduction.
 
 * What this Wiki is for
 This wiki stores cool code snippets that you can use once you're
-experienced with Elisp and ivy.
+experienced with Elisp and Ivy.
 
-Anyone is welcome to add snippets here. To modify the manual instead,
-open a PR in [[https://github.com/abo-abo/swiper][the main repository]] (you need an Emacs Copyright
-Assignment for changes over 15 lines).
-
+Anyone is welcome to add snippets here.  To modify the manual instead,
+open a PR in [[https://github.com/abo-abo/swiper][the main repository]]
+(you need an [[https://gnu.org/s/emacs/manual/html_node/emacs/Copyright-Assignment.html][Emacs Copyright Assignment]]
+for changes over 15 lines).
